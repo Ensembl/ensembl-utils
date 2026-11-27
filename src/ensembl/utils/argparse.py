@@ -36,6 +36,7 @@ __all__ = [
 ]
 
 import argparse
+import logging
 import os
 from pathlib import Path
 import re
@@ -260,8 +261,7 @@ class ArgumentParser(argparse.ArgumentParser):
 
         """
         # Define the list of log levels available
-        log_levels = ["DEBUG", "INFO", "WARNING", "ERROR", "CRITICAL"]
-        # NOTE: from 3.11 this list can be changed to: logging.getLevelNamesMapping().keys()
+        log_levels = logging.getLevelNamesMapping().keys()
         # Create logging arguments group
         group = self.add_argument_group("logging arguments")
         # Add 3 mutually exclusive options to set the logging level
